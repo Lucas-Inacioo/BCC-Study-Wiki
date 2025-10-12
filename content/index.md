@@ -8,10 +8,10 @@ Projeto iniciado por Lucas Gomes Inacio e, esperançosamente, essa lista irá cr
 -- Adicione seu nome aqui caso crie um pull request.
 
 ### Como utilizar?
-Utilize o menu lateral na esquerda para navegar pelas guias e, caso deseja contribuir com informações, melhorar a escrita ou corrigir alguma informação, o repositório público dessa wiki se encontra disponível neste link. Basta criar um fork do repositório e solicitar suas alterações na forma de um pull request que ele será revisado assim que possível.
+Utilize os menus laterais para navegar pelas guias e, caso deseje contribuir com informações, melhorar a escrita ou corrigir alguma informação, o repositório público dessa wiki se encontra disponível neste [link](https://github.com/Lucas-Inacioo/BCC-Study-Wiki). Basta criar um fork do repositório e solicitar suas alterações na forma de um pull request que ele será revisado assim que possível, mais informações abaixo.
 
 ### Como contribuir
-Para contribuir, minha recomendação é a utilização do Obsidian, juntamente do Quartz, essa foi a forma como a wiki foi inicialmente concebida, LaTex e Markdown também são conhecimentos que ajudarão na estruturação dos arquivos.
+Para contribuir, minha recomendação é a utilização do [Obsidian](https://obsidian.md/) para visualização e edição dos arquivos, juntamente do [Quartz](https://quartz.jzhao.xyz/) para criação do site estático. LaTex e Markdown também são conhecimentos que ajudarão na estruturação das páginas.
 
 Caso deseje contribuir, mas precise de ajuda para tal, sinta-se a vontade para entrar em contato comigo por e-mail em lucasinacio2003@hotmail.com ou criar uma issue no repositório público desta wiki.
 
