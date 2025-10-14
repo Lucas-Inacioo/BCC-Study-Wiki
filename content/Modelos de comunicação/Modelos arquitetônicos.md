@@ -18,7 +18,6 @@
 * Não existe um elemento central de comunicação
 * Máquinas hospedeiras são chamadas de peers
 * Peers se comunicam diretamente uns com os outros
-* Exemplo: Hamachi
 ![[Pasted image 20251004015921.png|Diagrama P2P]]
 ### Arquitetura híbrida
 * Uso de um elemento central (servidor) combinado com comunicação direta entre máquinas hospedeiras (peers)

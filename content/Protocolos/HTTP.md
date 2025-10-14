@@ -51,10 +51,10 @@ Mensagens de requisição no HTTP 1.1 seguem um formato geral, composto por:
 	- URL do objeto sendo requisitado
 	- Versão do protocolo suportada pelo navegador
 - Linhas do cabeçalho
-	- **Host** especifica a máquina na qual os objetos residem
-	- **User-Agent** informa acerca do navegador
-	- **Connection** instrui o servidor sobre o que fazer com a conexão após o envio da resposta
-	- **Accept-language** indica linguagem de preferência na recepção de um objeto caso diferentes versões do objeto estejam disponíveis
+	- Host especifica a máquina na qual os objetos residem
+	- User-Agent informa acerca do navegador
+	- Connection instrui o servidor sobre o que fazer com a conexão após o envio da resposta
+	- Accept-language indica linguagem de preferência na recepção de um objeto caso diferentes versões do objeto estejam disponíveis
 - Carriage return, line feed (indica fim da mensagem)
 #### Métodos de requisição
 Na linha de requisição, é estipulado qual o método da requisição que será utilizado. Este método pode ser:
@@ -99,11 +99,11 @@ Mensagens de resposta no HTTP 1.1 seguem um formato geral, composto por:
 	- Código de status
 	- Mensagem de status
 - Linhas do cabeçalho
-	- **Date** informa data e hora em que a mensagem foi enviada
-	- **Server** informa acerca do servidor web
-	- **Last-modified** informa a data e hora da última modificação no objeto
-	- **Content-Length** informa o tamanho do objeto em bytes
-	- **Content-Type** informa o tipo do objeto
+	- Date informa data e hora em que a mensagem foi enviada
+	- Server informa acerca do servidor web
+	- Last-modified informa a data e hora da última modificação no objeto
+	- Content-Length informa o tamanho do objeto em bytes
+	- Content-Type informa o tipo do objeto
 - Dados
 ## Cache HTTP
 > Busca eliminar sempre que possível o envio de requisições/respostas

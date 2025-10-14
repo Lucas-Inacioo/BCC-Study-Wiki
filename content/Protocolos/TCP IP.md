@@ -160,3 +160,69 @@ Isso acontece pois o emissor envia vários segmentos em sequência, no evento de
 Para solucionar isso, o transmissor utiliza-se da <span style="color:#00b0f0">retransmissão rápida</span>, que consiste no reenvio do segmento antes do timeout, quando no recebimento de 3 mensagens de reconhecimento duplicadas.
 
 ![[Pasted image 20251012183107.png|Retransmissão rápida]]
+### Controle de fluxo de dados
+> Serviço de adequação de velocidades
+
+Aplicação que está recebendo dados pode processar estes numa velocidade inferior à velocidade de chegada de novos dados, dessa forma, surge a necessidade do controle de fluxo de dados, que adequa a taxa de transmissão com a taxa de consumo.
+
+![[Pasted image 20251012210626.png|Estrutura do buffer no receptor]]
+O receptor informa o espaço disponível para o emissor incluindo o valor de RcvWindow nos segmentos, dessa forma o emissor limita o envio de dados não reconhecidos ao valor de RcvWindow, o que garante que o buffer do receptor não irá encher.
+
+- Suponha que o receptor descarte segmentos recebidos fora de ordem:
+	- LastByteRcvd - LastByteRead <= RcvBuffer
+- Espaço disponível no buffer (RcvWindow)
+	- RcvWindow = RcvBuffer – (LastByteRcvd – LastByteRead)
+### Gerência de conexão
+> TCP é um protocolo orientado à conexão
+
+Emissor e receptor devem estabelecer uma conexão antes da troca de segmentos de dados, quando ocorre a inicialização das variáveis de controle, como:
+- Números de sequência
+- Buffers
+- Informações de controle de fluxo
+	- RcvWindow
+#### Handshake de três vias
+1. Cliente envia segmento SYN ao servidor
+	- Segmento especifica o número de sequência do cliente
+	- Segmento não contém dados
+2. Servidor recebe segmento SYN, e responde com um segmento de reconhecimento
+	- Servidor aloca buffers
+	- Segmento especifica o número de sequência do servidor
+	- Segmento não contém dados
+3. Cliente recebe segmento de reconhecimento e responde com outro segmento de estabelecimento de conexão
+	- Cliente aloca buffers
+	- Segmento pode conter dados
+	- Valor do bit SYN é ajustado para 0 indicando que a conexão foi estabelecida
+
+![[Pasted image 20251012211636.png|Representação handshake]]
+#### Encerramento de conexão
+Quando há o encerramento de uma conexão a entidade de transporte remove as informações sobre esta conexão de sua tabela de conexões, libera os recursos alocados pela conexão e envia algum sinal ao proprietário da conexão.
+
+Qualquer entidade envolvida na conexão pode pedir o encerramento da mesma e havendo um encerramento de forma simétrico, isto é, cada direção da conexão é liberado de forma independente da outra.
+
+1. Cliente envia segmento FIN ao servidor e inicializa temporizador
+2. Servidor recebe segmento FIN e responde com uma mensagem de reconhecimento
+3. Servidor envia segmento FIN e inicializa temporizador
+4. Cliente recebe segmento FIN e responde com uma mensagem de reconhecimento
+	- Cliente inicializa temporizador
+	- Cliente responde com mensagens de reconhecimento a possíveis segmentos FIN recebidos
+5. Após timeout cliente formalmente encerra conexão liberando os recursos
+6. Servidor recebe mensagem de reconhecimento e encerra a conexão
+
+![[Pasted image 20251012212905.png|Representação finalização da conexão]]
+Após o envio de um segmento FIN (cliente ou servidor) e a ocorrência de um timeout antes da chegada de uma mensagem de reconhecimento, segmento FIN é reenviado, havendo, porém, um número máximo de reenvios.
+
+Além disso, a conexão pode ser encerrada após um longo período de inatividade, o que pode ser evitado ao enviar um segmento fictício para evitar que o outro lado se desconecte.
+### Congestionamento
+> Resultado do envio a partir de diferentes fontes de uma grande quantidade de dados, a uma taxa superior à capacidade da rede de transmitir os dados
+
+O congestionamento faz com que ocorra a perda de pacotes, causado pelo overflow de buffers nos roteadores, e atrasos prolongados devido às filas nos roteadores. Para tratar o congestionamento, surgem algumas abordagens.
+
+Controle de congestionamento fim a fim
+- Camada de rede não provê nenhum mecanismo para a camada de transporte detectar congestionamentos
+- Tratamento é responsabilidade da camada de transporte
+- Abordagem historicamente adotada pelo TCP
+
+Controle de congestionamento apoiada pela rede
+- Camada de rede provê mecanismos explícitos para a camada de transporte detectar congestionamentos
+- Tratamento é responsabilidade da camada de transporte
+- Abordagem utilizada nas redes ATM e mais recentemente pelo TCP

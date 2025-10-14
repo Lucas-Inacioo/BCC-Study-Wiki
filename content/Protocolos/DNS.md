@@ -2,7 +2,7 @@
 
 Hosts e roteadores da Internet utilizam um endereço IP, com 32 ou 128 bits, como forma de endereçar datagramas, e nomes (strings) para serem utilizados por pessoas, o DNS surge como uma forma de mapear os nomes e os endereços.
 
-O DNS consiste em uma base de dados distribuída e hierárquica implementada por meio de vários servidores, isto é, nenhum servidor possui todas as informações. Além disso, o DNS é um protocolo de aplicação que hospedeiros, roteadores e servidores de nome utilizam para fazer solicitações à base de dados distribuída.
+O DNS consiste em uma base de dados distribuída e hierárquica implementada por meio de vários servidores, isto é, nenhum servidor possui todas as informações. Além disso, o DNS é um protocolo de aplicação em que hospedeiros, roteadores e servidores de nome utilizam para fazer solicitações à base de dados distribuída.
 ## Serviços do DNS
 - Serviço de mapeamento de nomes para endereços IP
 	- Mapeamento de somehost.com para 123.34.56.89

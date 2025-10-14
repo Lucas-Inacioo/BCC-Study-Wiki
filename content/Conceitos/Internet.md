@@ -7,7 +7,7 @@
 	* Também chamados de hospedeiros ([[Hosts]]), pois hospedam aplicações que fazem uso da rede.
 	* Podem ser divididos em clientes e servidores.
 * Aplicações executadas pelos sistemas finais utilizam os serviços providos pelos [[Protocolos de Comunicação]], principalmente [[TCP IP]] e [[UDP]].
-### Núcleo da Rede
+## Núcleo da Rede
 * Emaranhado de roteadores interconectados
 * Como transferir dados pela rede?
 	* Duas opções:
@@ -75,7 +75,7 @@
 	* Canal de satélite
 
 ## Backbones
-Internet é uma rede de redes com hierarquia de provedores
+> Internet é uma rede de redes com hierarquia de provedores
 #### ISPs Tier-1
 * No centro desta hierarquia estão os provedores globais (backbones)
 * Também chamados provedores de nível 1 (ISPs Tier-1)

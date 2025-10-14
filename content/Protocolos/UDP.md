@@ -21,7 +21,7 @@ Dadas as características do protocolo, qual a necessidade de se ter um protocol
 - UDP possui tamanho de cabeçalho menor, se comparado ao TCP.
 - Funcionalidades de confiabilidade e controle de congestionamento podem ser implementadas pela aplicação.
 
-O protocolo UDP é normalmente utilizado em aplicações multimídia, que são toleráveis a perdas e dependem de uma taxa de transmissão mínima. Outras aplicações que usam UDP são o DNS, SNMP e QUIC.
+O protocolo UDP é normalmente utilizado em aplicações multimídia, que são toleráveis a perdas e dependem de uma taxa de transmissão mínima. Outras aplicações que usam UDP são o [[DNS]], SNMP e QUIC.
 
 ![[Pasted image 20251012044736.png|Estrutura do segmento UDP]]
 ## Soma de verificação
@@ -45,3 +45,7 @@ Então, calcula-se o complemento de 1, invertendo zeros e uns:
 Com isso, temos um total de 16 bits um, e esse processo deverá ser realizado, também, pelo receptor, verificando se nenhum erro foi introduzido e a quantidade permanece igual a 16.
 
 A importância da verificação se dá pela não garantia de que todos os protocolos das camadas inferiores proveem controle de erros, assim como a possibilidade de introdução quando da manipulação do segmento.
+
+#### Edge cases
+- No evento de dados não múltiplos de 16, deve-se complementar a palavra do último segmento com zeros à direita
+- No caso de um dígito "vai-um" no bit mais à direita, esse deve ser adicionado ao começo (mais a direita) da palavra

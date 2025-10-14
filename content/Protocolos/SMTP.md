@@ -58,9 +58,7 @@ Dentre os tipos e subtipos MIME, estão:
 
 ![[Pasted image 20251011223327.png|Cabeçalho acrescido de MIME]]
 ## Protocolos de acesso a mensagens
-Transferência de mensagens do cliente de email para o servidor origem e do servidor origem para o servidor destino utilizam o SMTP.
-
-Por outro lado, protocolos de acesso a mensagens são utilizados para buscar a mensagem no servidor, estes protocolos são:
+Transferência de mensagens do cliente de email para o servidor origem e do servidor origem para o servidor destino utilizam o SMTP. Por outro lado, protocolos de acesso a mensagens são utilizados para buscar a mensagem no servidor, estes protocolos são:
 - [[POP]]
 - [[IMAP]]
 - [[HTTP#HTTP e correio eletrônico|HTTP]] 
