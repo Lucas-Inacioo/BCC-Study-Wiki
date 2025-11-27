@@ -1,0 +1,22 @@
+Concebido como o sucessor do RIP, com várias funcionalidades avançadas
+- Protocolo de estado de enlace
+	- Roteador constrói um grafo completo de todo o sistema autônomo
+	- Roteador roda localmente o algoritmo do caminho mais curto para todas as sub-redes
+	- Administrador pode definir os custos de cada enlace
+	- Roteador transmite informações de roteamento a todos os outros roteadores no sistema e não apenas a seus vizinhos
+		- Transmissão sempre que houver mudança no estado de um enlace ou periodicamente
+- Para fins de segurança, trocas entre roteadores OSPF podem ser autenticadas
+	- Somente roteadores de confiança participam do protocolo
+	- Autenticação pode ser
+		- Simples (mesma senha para todos os roteadores)
+		- Baseada em chaves secretas compartilhadas que são configuradas em todos os roteadores
+- Quando vários caminhos até o destino têm igual custo, o OSPF permite utilizar os diferentes caminhos ao invés de utilizar um único caminho
+- Suporte integrado para roteamento individual e em grupo (unicast e multicast)
+- Suporte para hierarquia dentro de um domínio de roteamento
+- Sistema autônomo OSPF pode ser configurado em áreas
+	- Cada área roda seu próprio algoritmo de roteamento
+	- Cada roteador em uma área transmite seu estado de enlace a todos os demais
+	- Dentro de cada área, um ou mais roteadores de borda de área são responsáveis pelo roteamento de pacotes para fora da área
+	- Uma única área OSFP é configurada para ser a área de backbone
+		- Roteamento do tráfego entre as outras áreas do OSPF
+![[Pasted image 20251126112732.png|Estrutura da rede OSPF]]
